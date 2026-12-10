@@ -15,9 +15,19 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "orders")
+@Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class OrderEntity {
 
     @Id
@@ -40,6 +50,10 @@ public class OrderEntity {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "updated_at", nullable = false)
+    private Instant updateAt;
+
+    @Builder.Default
     @OneToMany(
         mappedBy = "order",
         cascade = CascadeType.ALL,
@@ -47,7 +61,8 @@ public class OrderEntity {
     )
     private List<OrderItemEntity> items = new ArrayList<>();
 
-    protected OrderEntity() {
-
+    public void addItem(OrderItemEntity item) {
+        items.add(item);
+        item.setOrder(this);
     }
 }

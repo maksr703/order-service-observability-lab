@@ -1,8 +1,12 @@
 package io.github.maksr703.service;
 
-import org.springframework.stereotype.Service;
+import io.github.maksr703.dto.CreateOrderRequest;
+import io.github.maksr703.dto.OrderResponse;
+import java.util.UUID;
 
-@Service
-public class OrderService {
+public interface OrderService {
 
+    OrderResponse createOrder(CreateOrderRequest request, UUID customerId);
+
+    OrderResponse getOrder(UUID id);
 }
